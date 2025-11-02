@@ -1,0 +1,152 @@
+import express from "express";
+import prisma from "../lib/prisma.js";
+import type { Test, Question, Answer, TestSummary } from "../types/index.js";
+
+const router = express.Router();
+
+// GET all tests
+router.get("/", async (req, res) => {
+  try {
+    const { type } = req.query;
+    const where = type ? { type: type as "ARITHMETIC" | "ABACUS" } : {};
+
+    const tests = await prisma.test.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+    });
+
+    const parsedTests: Test[] = tests.map((test) => ({
+      id: test.id,
+      type: test.type,
+      createdAt: test.createdAt,
+      updatedAt: test.updatedAt,
+      questions: JSON.parse(test.questions) as Question[],
+      answers: JSON.parse(test.answers) as Answer[],
+      summary: test.summary
+        ? (JSON.parse(test.summary) as TestSummary)
+        : undefined,
+    }));
+
+    res.json(parsedTests);
+  } catch (error) {
+    console.error("Error fetching tests:", error);
+    res.status(500).json({ error: "Failed to fetch tests" });
+  }
+});
+
+// GET test by ID
+router.get("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const test = await prisma.test.findUnique({
+      where: { id },
+    });
+
+    if (!test) {
+      return res.status(404).json({ error: "Test not found" });
+    }
+
+    const parsedTest: Test = {
+      id: test.id,
+      type: test.type,
+      createdAt: test.createdAt,
+      updatedAt: test.updatedAt,
+      questions: JSON.parse(test.questions) as Question[],
+      answers: JSON.parse(test.answers) as Answer[],
+      summary: test.summary
+        ? (JSON.parse(test.summary) as TestSummary)
+        : undefined,
+    };
+
+    res.json(parsedTest);
+  } catch (error) {
+    console.error("Error fetching test:", error);
+    res.status(500).json({ error: "Failed to fetch test" });
+  }
+});
+
+// POST create new test
+router.post("/", async (req, res) => {
+  try {
+    const { type, questions, answers, summary } = req.body;
+
+    const test = await prisma.test.create({
+      data: {
+        type,
+        questions: JSON.stringify(questions),
+        answers: JSON.stringify(answers || []),
+        summary: summary ? JSON.stringify(summary) : null,
+      },
+    });
+
+    const parsedTest: Test = {
+      id: test.id,
+      type: test.type,
+      createdAt: test.createdAt,
+      updatedAt: test.updatedAt,
+      questions: JSON.parse(test.questions) as Question[],
+      answers: JSON.parse(test.answers) as Answer[],
+      summary: test.summary
+        ? (JSON.parse(test.summary) as TestSummary)
+        : undefined,
+    };
+
+    res.status(201).json(parsedTest);
+  } catch (error) {
+    console.error("Error creating test:", error);
+    res.status(500).json({ error: "Failed to create test" });
+  }
+});
+
+// PUT update test
+router.put("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { type, questions, answers, summary } = req.body;
+
+    const test = await prisma.test.update({
+      where: { id },
+      data: {
+        ...(type && { type }),
+        ...(questions && { questions: JSON.stringify(questions) }),
+        ...(answers && { answers: JSON.stringify(answers) }),
+        ...(summary !== undefined && {
+          summary: summary ? JSON.stringify(summary) : null,
+        }),
+      },
+    });
+
+    const parsedTest: Test = {
+      id: test.id,
+      type: test.type,
+      createdAt: test.createdAt,
+      updatedAt: test.updatedAt,
+      questions: JSON.parse(test.questions) as Question[],
+      answers: JSON.parse(test.answers) as Answer[],
+      summary: test.summary
+        ? (JSON.parse(test.summary) as TestSummary)
+        : undefined,
+    };
+
+    res.json(parsedTest);
+  } catch (error) {
+    console.error("Error updating test:", error);
+    res.status(500).json({ error: "Failed to update test" });
+  }
+});
+
+// DELETE test
+router.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    await prisma.test.delete({
+      where: { id },
+    });
+    res.status(204).send();
+  } catch (error) {
+    console.error("Error deleting test:", error);
+    res.status(500).json({ error: "Failed to delete test" });
+  }
+});
+
+export default router;

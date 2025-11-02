@@ -1,64 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
 generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "debian-openssl-1.0.x", "debian-openssl-3.0.x", "linux-musl", "linux-musl-openssl-3.0.x"]
+  provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "mongodb"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
-model PushSubscription {
-  id       String  @id @default(auto()) @map("_id") @db.ObjectId
-  endpoint String  @unique
-  topic    String? @default("default")
-  data     Json
+model Test {
+  id        String   @id @default(uuid())
+  type      String // "ARITHMETIC" or "ABACUS"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  questions String // JSON string
+  answers   String // JSON string
+  summary   String? // JSON string
 }
 
-// type TestSettingsSettings {
-//   id                   String
-//   includingOperations  String[]
-//   isNegativeAllowed    Boolean?
-//   maxCount             Int?
-//   maxDigits            Int?
-//   maxLengthOfDigits    Int?
-//   maxNumber            Int?
-//   maxRetries           Int?
-//   maxSum               Int?
-//   minCount             Int?
-//   minLengthOfDigits    Int?
-//   minSum               Int?
-//   nonNegative          Boolean?
-//   nonReminder          Boolean?
-//   timeLimit            Int
-//   timeLimitPerQuestion Int
-//   totalQuestions       Int
-// }
+model TestSetting {
+  id       String @id @default(uuid())
+  type     String @unique // "ARITHMETIC" or "ABACUS"
+  settings String // JSON string
+}
 
-// type TestsAnswers {
-//   value String
-// }
-
-// type TestsQuestions {
-//   operand1  Int
-//   operand2  Int
-//   operation String
-//   result    Int
-// }
-
-// model TestSettings {
-//   id       String               @id @default(auto()) @map("_id") @db.ObjectId
-//   id_      String               @map("id")
-//   settings TestSettingsSettings
-//   type     String
-// }
-
-// model Tests {
-//   id        String           @id @default(auto()) @map("_id") @db.ObjectId
-//   answers   TestsAnswers[]
-//   createdAt DateTime         @db.Date
-//   id_       String           @map("id")
-//   questions TestsQuestions[]
-//   type      String
-//   updatedAt DateTime         @db.Date
-// }
+model PushSubscription {
+  id       String  @id @default(uuid())
+  endpoint String  @unique
+  topic    String? @default("default")
+  data     String // JSON string
+}

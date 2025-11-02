@@ -2,4 +2,5 @@ venv/
 tmp/
 vault.pass
 client-legacy/
-node_modules/
+node_modules
+legacy/

@@ -1,37 +1,22 @@
-import { SimplePageLayout } from './components/layout'
-import { Routes, Route } from 'react-router-dom'
-import DashboardPage from './pages/Dashboard'
-import EmptyPageContent from './components/EmptyPageContent'
-import AbacusSettingsPage from './pages/AbacusTest/AbacusSettingsPage'
-import AbacusTestPage from './pages/AbacusTest/AbacusTestPage'
-import AbacusTestSummaryPage from './pages/AbacusTest/AbacusTestSummaryPage'
-import SettingsPage from './pages/settings'
-import GeneralSettings from './pages/settings/GeneralSettings'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Dashboard from './pages/Dashboard';
+import ArithmeticTest from './pages/ArithmeticTest';
+import AbacusTest from './pages/AbacusTest';
+import Settings from './pages/Settings';
 
 function App() {
   return (
-    <Routes>
-      <Route element={<SimplePageLayout />}>
-        <Route path="/">
-          <Route index element={<DashboardPage />} />
-          <Route path="arithmetic">
-            {/* <Route path="new" element={<ArithmeticTestPage />} />
-            <Route path="summary" element={<ArithmeticQASummaryPage />} />
-            <Route index element={<ArithmeticSettingsPage />} /> */}
-          </Route>
-          <Route path="abacus">
-            <Route path="new" element={<AbacusTestPage />} />
-            <Route path="summary/:id" element={<AbacusTestSummaryPage />} />
-            <Route index element={<AbacusSettingsPage />} />
-          </Route>
-        </Route>
-        <Route path="settings" element={<SettingsPage />}>
-          <Route index element={<GeneralSettings />} />
-        </Route>
-        <Route path="*" element={<EmptyPageContent />} />
-      </Route>
-    </Routes>
-  )
+    <BrowserRouter>
+      <div className="min-h-screen bg-background">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/arithmetic" element={<ArithmeticTest />} />
+          <Route path="/abacus" element={<AbacusTest />} />
+          <Route path="/settings" element={<Settings />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

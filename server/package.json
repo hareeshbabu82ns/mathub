@@ -1,42 +1,39 @@
 {
-  "name": "mathub-api",
+  "name": "mathub-server",
   "version": "1.0.0",
-  "main": "index.js",
-  "license": "MIT",
+  "description": "MathHub Express Server with Prisma SQLite",
+  "main": "dist/index.js",
+  "type": "module",
   "scripts": {
-    "start": "node dist/index.js",
-    "serve": "nodemon --exec ts-node index.ts",
-    "prebuild": "yarn clean",
+    "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "postbuild": "yarn copyfiles",
-    "clean": "rimraf ./dist",
-    "copyfiles": "copyfiles -u 1 src/**/*.html src/**/*.graphql dist/src/",
-    "release": "standard-version",
-    "postrelease": "git push -o ci.skip && git push origin v$npm_package_version",
-    "prisma:gen": "prisma generate"
+    "start": "node dist/index.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "prisma:seed": "tsx prisma/seed.ts"
   },
+  "keywords": [
+    "express",
+    "typescript",
+    "prisma",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
-    "@grapi/mongodb": "^3.0.4",
-    "@grapi/server": "^3.0.4",
-    "@prisma/client": "^5.12.1",
-    "apollo-server-core": "3.13.0",
-    "apollo-server-express": "3.13.0",
+    "@prisma/client": "^5.20.0",
     "cors": "^2.8.5",
-    "dotenv": "16.4.5",
-    "express": "4.19.2",
-    "web-push": "^3.6.7"
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@types/cors": "2.8.17",
-    "@types/mime-types": "^2.1.4",
-    "@types/node": "20.12.5",
-    "@types/web-push": "^3.6.3",
-    "copyfiles": "^2.4.1",
-    "nodemon": "3.1.0",
-    "prisma": "^5.12.1",
-    "rimraf": "5.0.5",
-    "standard-version": "^9.5.0",
-    "ts-node": "10.9.2",
-    "typescript": "5.4.4"
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.16.5",
+    "prisma": "^5.20.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.2"
   }
 }
