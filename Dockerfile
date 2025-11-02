@@ -2,7 +2,7 @@
 # Server BUILDER #
 ##################
 
-FROM node:20 as builder
+FROM node:22 AS builder
 
 WORKDIR /usr/src/app
 
@@ -22,7 +22,7 @@ RUN yarn build
 # UI BUILDER #
 ##############
 
-FROM node:20 as ui-builder
+FROM node:22 AS ui-builder
 WORKDIR /usr/src/app
 COPY ./client/package.json /usr/src/app
 COPY ./client/package-lock.json /usr/src/app
@@ -36,7 +36,7 @@ RUN npm run build
 # FINAL #
 #########
 
-FROM node:20-alpine
+FROM node:22-alpine
 
 ENV APP_HOME=/home/app
 ENV APP_SERVER=/home/app/server
