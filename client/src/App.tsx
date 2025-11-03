@@ -1,8 +1,9 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Dashboard from './pages/Dashboard';
-import ArithmeticTest from './pages/ArithmeticTest';
-import AbacusTest from './pages/AbacusTest';
-import Settings from './pages/Settings';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import ArithmeticTest from "./pages/ArithmeticTest";
+import AbacusTest from "./pages/AbacusTest";
+import Settings from "./pages/Settings";
+import TestDetail from "./pages/TestDetail";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <Route path="/arithmetic" element={<ArithmeticTest />} />
           <Route path="/abacus" element={<AbacusTest />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/test/:id" element={<TestDetail />} />
         </Routes>
       </div>
     </BrowserRouter>

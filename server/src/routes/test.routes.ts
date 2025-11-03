@@ -17,7 +17,7 @@ router.get("/", async (req, res) => {
 
     const parsedTests: Test[] = tests.map((test) => ({
       id: test.id,
-      type: test.type,
+      type: test.type as "ARITHMETIC" | "ABACUS",
       createdAt: test.createdAt,
       updatedAt: test.updatedAt,
       questions: JSON.parse(test.questions) as Question[],
@@ -48,7 +48,7 @@ router.get("/:id", async (req, res) => {
 
     const parsedTest: Test = {
       id: test.id,
-      type: test.type,
+      type: test.type as "ARITHMETIC" | "ABACUS",
       createdAt: test.createdAt,
       updatedAt: test.updatedAt,
       questions: JSON.parse(test.questions) as Question[],
@@ -69,6 +69,12 @@ router.get("/:id", async (req, res) => {
 router.post("/", async (req, res) => {
   try {
     const { type, questions, answers, summary } = req.body;
+    console.log("📝 Saving test result:", {
+      type,
+      questionCount: questions?.length,
+      answerCount: answers?.length,
+      hasSummary: !!summary,
+    });
 
     const test = await prisma.test.create({
       data: {
@@ -79,9 +85,11 @@ router.post("/", async (req, res) => {
       },
     });
 
+    console.log("✅ Test result saved successfully:", test.id);
+
     const parsedTest: Test = {
       id: test.id,
-      type: test.type,
+      type: test.type as "ARITHMETIC" | "ABACUS",
       createdAt: test.createdAt,
       updatedAt: test.updatedAt,
       questions: JSON.parse(test.questions) as Question[],
@@ -93,7 +101,7 @@ router.post("/", async (req, res) => {
 
     res.status(201).json(parsedTest);
   } catch (error) {
-    console.error("Error creating test:", error);
+    console.error("❌ Error creating test:", error);
     res.status(500).json({ error: "Failed to create test" });
   }
 });
@@ -118,7 +126,7 @@ router.put("/:id", async (req, res) => {
 
     const parsedTest: Test = {
       id: test.id,
-      type: test.type,
+      type: test.type as "ARITHMETIC" | "ABACUS",
       createdAt: test.createdAt,
       updatedAt: test.updatedAt,
       questions: JSON.parse(test.questions) as Question[],

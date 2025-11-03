@@ -41,6 +41,7 @@ export interface TestSettings {
   maxSum?: number;
   minCount?: number;
   minLengthOfDigits?: number;
+  minNumber?: number;
   minSum?: number;
   nonNegative?: boolean;
   nonReminder?: boolean;

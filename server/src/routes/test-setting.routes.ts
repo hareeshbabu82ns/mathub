@@ -11,7 +11,7 @@ router.get("/", async (req, res) => {
 
     const parsedSettings: TestSetting[] = settings.map((setting) => ({
       id: setting.id,
-      type: setting.type,
+      type: setting.type as "ARITHMETIC" | "ABACUS",
       settings: JSON.parse(setting.settings) as TestSettings,
     }));
 
@@ -36,7 +36,7 @@ router.get("/:type", async (req, res) => {
 
     const parsedSetting: TestSetting = {
       id: setting.id,
-      type: setting.type,
+      type: setting.type as "ARITHMETIC" | "ABACUS",
       settings: JSON.parse(setting.settings) as TestSettings,
     };
 
@@ -51,6 +51,7 @@ router.get("/:type", async (req, res) => {
 router.post("/", async (req, res) => {
   try {
     const { type, settings } = req.body;
+    console.log("📝 Saving test settings:", { type, settings });
 
     const setting = await prisma.testSetting.upsert({
       where: { type },
@@ -63,15 +64,17 @@ router.post("/", async (req, res) => {
       },
     });
 
+    console.log("✅ Test settings saved successfully:", setting.id);
+
     const parsedSetting: TestSetting = {
       id: setting.id,
-      type: setting.type,
+      type: setting.type as "ARITHMETIC" | "ABACUS",
       settings: JSON.parse(setting.settings) as TestSettings,
     };
 
     res.json(parsedSetting);
   } catch (error) {
-    console.error("Error creating/updating test setting:", error);
+    console.error("❌ Error creating/updating test setting:", error);
     res.status(500).json({ error: "Failed to create/update test setting" });
   }
 });
@@ -91,7 +94,7 @@ router.put("/:type", async (req, res) => {
 
     const parsedSetting: TestSetting = {
       id: setting.id,
-      type: setting.type,
+      type: setting.type as "ARITHMETIC" | "ABACUS",
       settings: JSON.parse(setting.settings) as TestSettings,
     };
 
