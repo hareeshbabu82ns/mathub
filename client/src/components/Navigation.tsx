@@ -4,6 +4,7 @@ import {
   Home,
   Calculator,
   Grid3x3,
+  Grid2x2,
   Settings as SettingsIcon,
 } from "lucide-react";
 
@@ -57,6 +58,17 @@ export function Navigation() {
             >
               <Grid3x3 className="h-4 w-4" />
               <span>Abacus</span>
+            </Link>
+            <Link
+              to="/sudoku"
+              className={`px-4 py-2 rounded-md transition-colors flex items-center space-x-2 ${
+                isActive("/sudoku")
+                  ? "bg-accent text-accent-foreground"
+                  : "hover:bg-accent/50"
+              }`}
+            >
+              <Grid2x2 className="h-4 w-4" />
+              <span>Sudoku</span>
             </Link>
             <Link
               to="/settings"
@@ -114,6 +126,17 @@ export function Navigation() {
           >
             <Grid3x3 className="h-4 w-4" />
             <span>Abacus</span>
+          </Link>
+          <Link
+            to="/sudoku"
+            className={`px-3 py-2 rounded-md text-sm whitespace-nowrap transition-colors flex items-center space-x-2 ${
+              isActive("/sudoku")
+                ? "bg-accent text-accent-foreground"
+                : "hover:bg-accent/50"
+            }`}
+          >
+            <Grid2x2 className="h-4 w-4" />
+            <span>Sudoku</span>
           </Link>
           <Link
             to="/settings"

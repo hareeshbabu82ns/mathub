@@ -12,7 +12,7 @@ datasource db {
 
 model Test {
   id        String   @id @default(uuid())
-  type      String // "ARITHMETIC" or "ABACUS"
+  type      String // "ARITHMETIC", "ABACUS", or "SUDOKU"
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   questions String // JSON string
@@ -22,7 +22,7 @@ model Test {
 
 model TestSetting {
   id       String @id @default(uuid())
-  type     String @unique // "ARITHMETIC" or "ABACUS"
+  type     String @unique // "ARITHMETIC", "ABACUS", or "SUDOKU"
   settings String // JSON string
 }
 

@@ -20,7 +20,7 @@ export interface TestSummary {
 
 export interface Test {
   id: string;
-  type: "ARITHMETIC" | "ABACUS";
+  type: "ARITHMETIC" | "ABACUS" | "SUDOKU";
   createdAt: Date;
   updatedAt: Date;
   questions: Question[];
