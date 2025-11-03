@@ -36,17 +36,22 @@ export default function ArithmeticTest() {
   };
 
   return (
-    <div className="container mx-auto p-6">
+    <div className="container mx-auto px-4 py-6 max-w-4xl">
       {/* Header - only show on settings screen */}
       {screen === "settings" && (
         <>
-          <div className="mb-6">
-            <Link to="/" className="text-primary hover:underline">
+          <div className="mb-4 md:mb-6">
+            <Link
+              to="/"
+              className="text-primary hover:underline text-sm md:text-base"
+            >
               ← Back to Dashboard
             </Link>
           </div>
 
-          <h1 className="text-4xl font-bold mb-8">Arithmetic Test</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-6 md:mb-8">
+            Arithmetic Test
+          </h1>
         </>
       )}
 

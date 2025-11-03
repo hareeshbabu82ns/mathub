@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Navigation } from "./components/Navigation";
 import Dashboard from "./pages/Dashboard";
 import ArithmeticTest from "./pages/ArithmeticTest";
 import AbacusTest from "./pages/AbacusTest";
@@ -9,6 +10,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-background">
+        <Navigation />
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/arithmetic" element={<ArithmeticTest />} />
