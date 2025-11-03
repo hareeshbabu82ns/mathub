@@ -81,5 +81,28 @@ tmp
 temp
 tsconfig.tsbuildinfo
 
-# Legacy client
+# Legacy code (preserved for reference, not needed in Docker)
+legacy
 client-legacy
+
+# Database files (will be created in container)
+*.db
+*.db-journal
+server/prisma/dev.db
+server/prisma/test.db
+
+# Additional documentation
+MIGRATION_GUIDE.md
+CONVERSION_SUMMARY.md
+README_NEW.md
+VERSION_MANAGEMENT.md
+VERSION_IMPLEMENTATION.md
+SETUP_IMPROVEMENTS.md
+PACKAGE_UPGRADE_SUMMARY.md
+
+# Scripts
+quickstart.sh
+
+# Docker files
+docker-compose.yml
+.dockerignore

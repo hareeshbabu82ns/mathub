@@ -2,48 +2,54 @@
 
 ## Project Overview
 
-MathHub is a full-stack educational web application for math practice, featuring arithmetic and abacus tests. The application is built with a modern tech stack and supports Progressive Web App (PWA) functionality.
+MathHub is a full-stack educational web application for math practice, featuring arithmetic and abacus tests. The application has been modernized with a fresh tech stack while preserving all original logic.
 
 ### Architecture
 
-- **Monorepo Structure**: Root contains client, server, and legacy client folders
-- **Frontend**: React + Vite + TypeScript (Progressive Web App)
-- **Backend**: Express.js + GraphQL + Apollo Server + TypeScript
-- **Database**: MongoDB with Prisma ORM
-- **API Layer**: GraphQL (primary) + REST endpoints (push notifications)
+- **Monorepo Structure**: Root contains client, server, and legacy folders
+- **Frontend**: React + Vite + TypeScript
+- **Backend**: Express.js + TypeScript (RESTful API)
+- **Database**: SQLite with Prisma ORM
+- **State Management**: TanStack Query (React Query)
+- **Legacy Code**: Preserved in `/legacy` folder for reference
 
 ## Technology Stack
 
 ### Client (`/client`)
 
 - **Framework**: React 18 with TypeScript
-- **Build Tool**: Vite 5
-- **UI Library**: Radix UI + shadcn/ui components
-- **Styling**: Tailwind CSS with animations
+- **Build Tool**: Vite 7
+- **UI Library**: shadcn/ui (Radix UI primitives)
+- **Styling**: Tailwind CSS v3
 - **Routing**: React Router DOM v6
-- **State Management**: React Context, custom hooks
-- **GraphQL Client**: Apollo Client
-- **Forms**: React Hook Form + Zod validation
-- **Charts**: Recharts
-- **PWA**: vite-plugin-pwa with Workbox
-- **Testing**: Vitest
+- **State Management**: TanStack Query (React Query)
+- **HTTP Client**: Axios
+- **Forms**: React Hook Form + Zod validation (to be migrated)
+- **Charts**: Recharts (to be migrated)
+- **Icons**: Lucide React
+- **Utilities**: clsx, tailwind-merge, class-variance-authority
 - **Package Manager**: npm
 
 ### Server (`/server`)
 
 - **Framework**: Express.js with TypeScript
-- **GraphQL**: Apollo Server + @grapi/server
-- **Database**: MongoDB with Prisma ORM
-- **Data Source**: @grapi/mongodb
-- **Push Notifications**: web-push
-- **CORS**: Configured for local development (localhost:3000)
-- **Package Manager**: Yarn
+- **Database**: SQLite with Prisma ORM
+- **API Style**: RESTful JSON endpoints
+- **CORS**: Configured for localhost:3000
+- **Push Notifications**: web-push (to be migrated)
+- **Package Manager**: npm
+
+### Legacy (`/legacy`)
+
+- **Purpose**: Reference for feature migration
+- **Contains**: Original client, server, and client-legacy implementations
+- **DO NOT MODIFY**: Use only for reference
 
 ### Development Ports
 
 - Client: `http://localhost:3000`
 - Server: `http://localhost:4000`
-- GraphQL Playground: `http://localhost:4000/graphql`
+- Database UI: `http://localhost:5555` (Prisma Studio)
 
 ## Code Style and Conventions
 
@@ -76,35 +82,39 @@ MathHub is a full-stack educational web application for math practice, featuring
    - Use `clsx` or `cn` helper for conditional classes
    - Follow existing component patterns from shadcn/ui
 
-5. **GraphQL**:
-   - Queries/Mutations in `/client/src/lib/gql_queries.ts`
-   - Use Apollo Client hooks (`useQuery`, `useMutation`)
+5. **API Integration**:
+   - API client in `/client/src/api/client.ts`
+   - TanStack Query hooks in `/client/src/api/` (e.g., `tests.ts`, `test-settings.ts`)
+   - Use custom hooks: `useTests()`, `useCreateTest()`, etc.
 
 ### Server Code Style
 
 1. **Structure**:
 
-   - GraphQL schema in `/server/src/graphql/schema.graphql`
-   - REST routes in `/server/src/routes`
-   - Utilities in `/server/src/lib`
-   - Plugins for GraphQL in root of `src`
+   - Express routes in `/server/src/routes/`
+   - Utilities in `/server/src/lib/`
+   - Type definitions in `/server/src/types/`
+   - Prisma client singleton in `/server/src/lib/prisma.ts`
 
 2. **TypeScript**:
 
    - Use explicit types for function parameters and return values
-   - Define interfaces for request/response objects
+   - Define interfaces in `/server/src/types/index.ts`
    - Use Prisma generated types where applicable
+   - Type Express request/response objects
 
 3. **Error Handling**:
 
    - Use try-catch blocks for async operations
    - Return meaningful error messages
    - Log errors to console
+   - Use proper HTTP status codes
 
 4. **Database**:
    - Use Prisma Client for database operations
    - Define models in `/server/prisma/schema.prisma`
-   - Run `yarn prisma:gen` after schema changes
+   - Run `npm run prisma:generate` after schema changes
+   - Use migrations: `npm run prisma:migrate`
 
 ## File Organization
 
@@ -114,40 +124,48 @@ MathHub is a full-stack educational web application for math practice, featuring
 client/
 ├── src/
 │   ├── App.tsx                 # Main app with routing
-│   ├── main.tsx                # Entry point
+│   ├── main.tsx                # Entry point with QueryClient
+│   ├── api/                    # API client & TanStack Query hooks
+│   │   ├── client.ts           # Axios client configuration
+│   │   ├── tests.ts            # Test-related queries/mutations
+│   │   └── test-settings.ts    # Settings queries/mutations
 │   ├── components/             # Reusable components
-│   │   ├── ui/                 # shadcn/ui components
-│   │   ├── form/               # Form components
-│   │   ├── blocks/             # Composite components
-│   │   └── layout.tsx          # Layout components
+│   │   └── ui/                 # shadcn/ui components
 │   ├── pages/                  # Page components
-│   │   ├── Dashboard/
-│   │   ├── AbacusTest/
-│   │   ├── ArithmeticTest/
-│   │   └── settings/
-│   ├── hooks/                  # Custom React hooks
+│   │   ├── Dashboard.tsx
+│   │   ├── AbacusTest.tsx
+│   │   ├── ArithmeticTest.tsx
+│   │   └── Settings.tsx
+│   ├── hooks/                  # Custom React hooks (to be migrated)
 │   ├── lib/                    # Utils and types
+│   │   └── utils.ts            # cn() helper and utilities
+│   ├── types/                  # TypeScript type definitions
+│   │   └── index.ts            # Shared types
 │   └── assets/                 # Static assets
 ├── public/                     # Public assets
-└── vite.config.ts             # Vite configuration
+├── components.json             # shadcn/ui configuration
+└── vite.config.ts             # Vite + proxy configuration
 ```
 
 ### Server Structure
 
 ```
 server/
-├── index.ts                    # Main server entry
 ├── src/
-│   ├── graphql/
-│   │   └── schema.graphql      # GraphQL schema
+│   ├── index.ts                # Express server entry
 │   ├── routes/                 # REST API routes
-│   │   ├── api.ts              # Router aggregator
-│   │   └── push-notifications.ts
+│   │   ├── test.routes.ts      # Test CRUD endpoints
+│   │   ├── test-setting.routes.ts  # Settings endpoints
+│   │   └── push-notification.routes.ts  # Push notifications
 │   ├── lib/                    # Utilities
-│   │   └── web-push.ts         # Push notification logic
-│   └── test-plugin.ts          # GraphQL plugins
+│   │   └── prisma.ts           # Prisma client singleton
+│   └── types/                  # TypeScript type definitions
+│       └── index.ts            # Shared types
 ├── prisma/
-│   └── schema.prisma           # Database schema
+│   ├── schema.prisma           # Database schema
+│   ├── migrations/             # Database migrations
+│   └── dev.db                  # SQLite database file
+├── .env                        # Environment variables
 └── package.json
 ```
 
@@ -157,39 +175,43 @@ server/
 
 #### Client-side:
 
-1. Create page component in `/client/src/pages/[Feature]/`
+1. Create page component in `/client/src/pages/`
 2. Add route in `/client/src/App.tsx`
 3. Create necessary components in `/client/src/components/`
-4. Add GraphQL queries/mutations to `/client/src/lib/gql_queries.ts`
+4. Add TanStack Query hooks in `/client/src/api/`
 5. Create custom hooks if needed in `/client/src/hooks/`
 6. Add tests using Vitest
 
 #### Server-side:
 
-1. Update GraphQL schema in `/server/src/graphql/schema.graphql`
-2. Add Prisma models if needed in `/server/prisma/schema.prisma`
-3. Run `yarn prisma:gen` to generate types
-4. For REST endpoints, add routes in `/server/src/routes/`
-5. Test using GraphQL Playground or REST client
+1. Add Prisma models if needed in `/server/prisma/schema.prisma`
+2. Run `npm run prisma:generate` to generate types
+3. Run `npm run prisma:migrate` to create migration
+4. Create REST route in `/server/src/routes/`
+5. Add route to `/server/src/index.ts`
+6. Test using REST client or curl
 
 ### State Management
 
-- Use React Context for global state (theme, settings)
+- Use TanStack Query for server state (data fetching)
+- Use React Context for global client state (theme, settings)
 - Use local state with `useState` for component-specific state
 - Use `useReducer` for complex state logic
-- Apollo Client cache for GraphQL data
+- TanStack Query cache for API data with automatic invalidation
 
 ### Form Handling
 
 1. Use React Hook Form with Zod schema validation
 2. Create form schema with Zod
 3. Use shadcn/ui form components
-4. Handle submission with `useMutation` for GraphQL
+4. Handle submission with TanStack Query mutations
 
 ### API Communication
 
-- **GraphQL**: Primary method for CRUD operations
-- **REST**: Used for push notifications and special endpoints
+- **REST API**: Primary method for all CRUD operations
+- API client configured in `/client/src/api/client.ts`
+- Use TanStack Query hooks for data fetching
+- Automatic caching and invalidation
 - Configure CORS in server for allowed origins
 
 ## Testing Guidelines
@@ -228,21 +250,21 @@ server/
 - Client: `/client/src/hooks/useNotifications.tsx`
 - REST endpoint: `/api/pushNotifications`
 
-## Database (Prisma + MongoDB)
+## Database (Prisma + SQLite)
 
 ### Schema Updates
 
 1. Modify `/server/prisma/schema.prisma`
-2. Run `yarn prisma:gen` to generate client
-3. No migrations needed for MongoDB
-4. Update GraphQL schema to match
+2. Run `npm run prisma:generate` to generate client
+3. Run `npm run prisma:migrate` to apply migrations
+4. Update type definitions to match
 
 ### Models
 
-- Use MongoDB ObjectId for `@id` fields
-- Use `@map("_id")` for MongoDB compatibility
-- Use `@db.ObjectId` for ID fields
-- Use `Json` type for flexible schemas
+- Use UUID for `@id` fields with `@default(uuid())`
+- SQLite stores JSON as strings (parse/stringify required)
+- Use `String` type for TestType enum values
+- Migrations are required for schema changes
 
 ## Build and Deployment
 
@@ -256,8 +278,8 @@ npm run dev
 
 # Server
 cd server
-yarn install
-yarn serve
+npm install
+npm run dev
 ```
 
 ### Production Build
@@ -269,8 +291,8 @@ npm run build
 
 # Server
 cd server
-yarn build
-yarn start
+npm run build
+npm start
 ```
 
 ### Docker
@@ -281,19 +303,10 @@ yarn start
 
 ### Environment Variables
 
-#### Server (.env in /server)
-
-```
-MONGO_URI=mongodb+srv://...
-MONGO_DATA_BASE_NAME=mathub
-DATABASE_URL=mongodb+srv://...
-PORT=4000
-```
-
 #### Client
 
 ```
-# Proxy configured in package.json
+# Proxy configured in vite.config.ts
 VITE_API_URL=http://localhost:4000
 ```
 
@@ -351,7 +364,7 @@ VITE_API_URL=http://localhost:4000
 
 1. Check browser console for client errors
 2. Check server logs for API errors
-3. Use GraphQL Playground for query testing
+3. Use REST client or curl for API testing
 4. Verify CORS settings for cross-origin issues
 5. Check network tab for failed requests
 
@@ -364,35 +377,6 @@ VITE_API_URL=http://localhost:4000
 5. Follow existing naming conventions
 6. Use existing utility functions
 7. Implement responsive design with Tailwind
-
-## GraphQL Schema Patterns
-
-### Queries
-
-```graphql
-type Query {
-  test(id: ID!): Test
-  tests(type: TestType): [Test!]!
-  testSetting(id: ID!): TestSetting
-}
-```
-
-### Mutations
-
-```graphql
-type Mutation {
-  createTest(data: CreateTestInput!): Test!
-  updateTest(id: ID!, data: UpdateTestInput!): Test!
-  deleteTest(id: ID!): Test!
-}
-```
-
-### Using @grapi/server
-
-- Models use `@Model` directive
-- DataSource key matches MongoDB collection
-- Use `Json` type for flexible fields
-- Enums for fixed values
 
 ## Additional Notes
 
@@ -432,15 +416,25 @@ type Mutation {
 - `npm run preview` - Preview production build
 - `npm run test` - Run tests with Vitest
 - `npm run lint` - Lint code
-- `npm run pwa-icons` - Generate PWA icons
 
 ### Server
 
-- `yarn serve` - Development with nodemon
-- `yarn build` - Build TypeScript
-- `yarn start` - Run production build
-- `yarn prisma:gen` - Generate Prisma Client
-- `yarn release` - Create new version tag
+- `npm run dev` - Development with hot reload (tsx watch)
+- `npm run build` - Build TypeScript
+- `npm start` - Run production build
+- `npm run prisma:generate` - Generate Prisma Client
+- `npm run prisma:migrate` - Run database migrations
+- `npm run prisma:studio` - Open Prisma Studio UI
+
+### Root
+
+- `npm run dev` - Run both client and server concurrently
+- `npm run build` - Build both client and server
+- `npm start` - Run production builds
+- `npm run install:all` - Install all dependencies
+- `npm run prisma:generate` - Generate Prisma client
+- `npm run prisma:migrate` - Run migrations
+- `npm run prisma:studio` - Open Prisma Studio
 
 ## Git Workflow
 
@@ -452,25 +446,9 @@ type Mutation {
 
 ### Branch Strategy
 
-- Main branch: `mathub-vite`
+- Main branch: `next`
 - Feature branches from main
 - Commit messages: descriptive and concise
-
-## When to Use REST vs GraphQL
-
-### Use GraphQL for:
-
-- CRUD operations on Tests and TestSettings
-- Querying with filters and relations
-- Batch operations
-- Complex data fetching
-
-### Use REST for:
-
-- Push notification subscriptions
-- File uploads (if added)
-- Webhooks
-- Third-party integrations
 
 ## Security Considerations
 
@@ -479,7 +457,36 @@ type Mutation {
 3. Use environment variables for secrets
 4. Implement rate limiting (future enhancement)
 5. Validate CORS origins in production
-6. Secure MongoDB connection strings
+6. Secure SQLite database file access
+
+## Additional Notes
+
+### Legacy Client
+
+- `/client-legacy` contains older Create React App version
+- Do not modify legacy code
+- Reference for migration purposes only
+
+### Icons and Assets
+
+- Use Lucide React for icons
+- Generate PWA assets with `npm run pwa-icons`
+- Place static assets in `/client/public/`
+
+### Theme System
+
+- Uses `next-themes` for theme management
+- Theme provider in `/client/src/components/theme-provider.tsx`
+- Toggle component in `/client/src/components/mode-toggle.tsx`
+- Tailwind dark mode class strategy
+
+### Performance Considerations
+
+1. Use React.memo for expensive components
+2. Implement virtualization for long lists
+3. Optimize images and assets
+4. Code-split routes with React.lazy
+5. Use TanStack Query cache effectively
 
 ## Future Enhancement Ideas
 
@@ -497,6 +504,8 @@ When suggesting improvements, consider:
 10. Accessibility improvements (WCAG compliance)
 
 ---
+
+**Note**: The `legacy/` folder contains the original implementation for reference during migration. Do not modify files in `legacy/`.
 
 **Last Updated**: November 1, 2025
 **Version**: 1.0.0

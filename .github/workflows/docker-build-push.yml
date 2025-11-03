@@ -4,13 +4,13 @@ on:
   push:
     branches:
       - main
-      - mathub-vite
+      - next
     tags:
       - 'v*.*.*'
   pull_request:
     branches:
       - main
-      - mathub-vite
+      - next
   workflow_dispatch:
 
 env:

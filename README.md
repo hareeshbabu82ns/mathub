@@ -1,5 +1,9 @@
 # MathHub - Fresh Stack Migration
 
+![Docker Build](https://github.com/hareeshbabu82ns/mathub/actions/workflows/docker-build-push.yml/badge.svg?branch=next)
+![CI/CD](https://github.com/hareeshbabu82ns/mathub/actions/workflows/ci-cd.yml/badge.svg?branch=next)
+![Deploy](https://github.com/hareeshbabu82ns/mathub/actions/workflows/deploy.yml/badge.svg)
+
 This is a fresh implementation of MathHub using modern technologies while preserving all logic from the legacy implementation.
 
 ## 🚀 Tech Stack
@@ -50,11 +54,32 @@ mathub/
     └── server/              # Original GraphQL server
 ```
 
-## 🛠️ Setup & Development
+## � Documentation
+
+This project has comprehensive documentation organized by purpose:
+
+| Document                                                   | Purpose                                         |
+| ---------------------------------------------------------- | ----------------------------------------------- |
+| **[GUIDE.md](./GUIDE.md)**                                 | 📍 Master navigation guide - Start here!        |
+| **[README.md](./README.md)**                               | 📘 This file - Project overview and quick start |
+| **[DOCKER.md](./DOCKER.md)**                               | 🐳 Complete Docker deployment guide             |
+| **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)**   | ✅ Step-by-step deployment verification         |
+| **[DEPLOYMENT_SCENARIOS.md](./DEPLOYMENT_SCENARIOS.md)**   | 🎯 Common scenarios with solutions              |
+| **[MIGRATION_GUIDE.md](./MIGRATION_GUIDE.md)**             | 🔄 Migrating logic from legacy codebase         |
+| **[DOCKER_UPDATE_SUMMARY.md](./DOCKER_UPDATE_SUMMARY.md)** | 📝 Recent Docker/CI updates summary             |
+
+**Quick Links**:
+
+- 🚀 **New to deployment?** → [DEPLOYMENT_SCENARIOS.md - Scenario 1](./DEPLOYMENT_SCENARIOS.md#scenario-1-first-time-production-deployment)
+- 🐛 **Having issues?** → [DOCKER.md - Troubleshooting](./DOCKER.md#troubleshooting)
+- 🔍 **Looking for something?** → [GUIDE.md](./GUIDE.md)
+
+## �🛠️ Setup & Development
 
 ### Prerequisites
 
 - Node.js 18+ and npm
+- Docker and Docker Compose (optional, for containerized deployment)
 
 ### Installation
 
@@ -100,6 +125,22 @@ npm run build
 # Run production
 npm start
 ```
+
+### Docker Deployment
+
+```bash
+# Using Docker Compose (recommended)
+docker-compose up -d
+
+# Or using Docker directly
+docker build -t mathub:latest .
+docker run -d -p 4000:4000 -v mathub-data:/data mathub:latest
+
+# View logs
+docker-compose logs -f
+```
+
+See [DOCKER.md](./DOCKER.md) for complete Docker deployment guide.
 
 ## 🔌 API Endpoints
 
@@ -224,12 +265,93 @@ npx shadcn@latest add input
 # etc.
 ```
 
-## 📖 Documentation
+## � Deployment
+
+### GitHub Actions Secrets
+
+For automated deployment, configure these secrets in your GitHub repository:
+
+**Deployment Secrets:**
+
+- `DEPLOY_HOST` - Your server hostname or IP
+- `DEPLOY_USER` - SSH username
+- `DEPLOY_SSH_KEY` - Private SSH key for authentication
+- `DEPLOY_PORT` - SSH port (default: 22)
+- `DEPLOY_PATH` - Path on server (default: /opt/mathub)
+- `SLACK_WEBHOOK` - (Optional) Slack webhook for notifications
+
+**GitHub Container Registry:**
+
+- Automatically configured via `GITHUB_TOKEN`
+
+### Deployment Workflow
+
+The deployment workflow can be triggered:
+
+1. **Automatically**: On version tag push
+
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+2. **Manually**: Via GitHub Actions UI
+   - Go to Actions → Deploy to Server
+   - Click "Run workflow"
+   - Select environment (production/staging)
+
+### Server Setup
+
+On your deployment server:
+
+1. Install Docker and Docker Compose
+2. Create deployment directory:
+
+   ```bash
+   sudo mkdir -p /opt/mathub
+   sudo chown $USER:$USER /opt/mathub
+   cd /opt/mathub
+   ```
+
+3. Create `docker-compose.yml`:
+
+   ```yaml
+   services:
+     mathub:
+       image: ghcr.io/hareeshbabu82ns/mathub:latest
+       container_name: mathub
+       ports:
+         - "4000:4000"
+       volumes:
+         - mathub-data:/data
+       environment:
+         - NODE_ENV=production
+         - DATABASE_URL=file:/data/mathub.db
+       restart: unless-stopped
+       healthcheck:
+         test: ["CMD", "curl", "-f", "http://localhost:4000/"]
+         interval: 30s
+         timeout: 10s
+         retries: 3
+
+   volumes:
+     mathub-data:
+   ```
+
+4. Set up reverse proxy (Nginx/Caddy) if needed
+5. Configure SSL/TLS certificates
+6. Set up firewall rules
+
+See [DOCKER.md](./DOCKER.md) for detailed deployment instructions.
+
+## �📖 Documentation
 
 - [TanStack Query Docs](https://tanstack.com/query/latest)
 - [shadcn/ui Components](https://ui.shadcn.com)
 - [Prisma Docs](https://www.prisma.io/docs)
 - [Vite Docs](https://vitejs.dev)
+- [Docker Deployment Guide](./DOCKER.md)
+- [Migration Guide](./MIGRATION_GUIDE.md)
 
 ## 🤝 Contributing
 

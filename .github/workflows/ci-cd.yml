@@ -4,11 +4,11 @@ on:
   push:
     branches:
       - main
-      - mathub-vite
+      - next
   pull_request:
     branches:
       - main
-      - mathub-vite
+      - next
   workflow_dispatch:
 
 jobs:
@@ -51,18 +51,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Setup Yarn
-        run: npm install -g yarn
+          cache: 'npm'
+          cache-dependency-path: server/package-lock.json
 
       - name: Install server dependencies
-        run: cd server && yarn install --frozen-lockfile
+        run: cd server && npm ci
 
       - name: Generate Prisma Client
-        run: cd server && yarn prisma:gen
+        run: cd server && npm run prisma:generate
 
       - name: Build server
-        run: cd server && yarn build
+        run: cd server && npm run build
 
   build-status:
     name: Build Status
