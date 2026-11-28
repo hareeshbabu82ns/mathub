@@ -130,7 +130,7 @@ function Editor() {
   const chip = (on: boolean) => `rounded-xl border-2 px-3 py-1.5 text-sm font-semibold ${on ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4 pb-28">
+    <div className="space-y-4 pb-28">
       <PageHeader title={isNew ? "Assign a test" : "Edit assignment"} emoji="📬" back="/grownups?tab=tests" />
 
       <section className="card-kid space-y-3">

@@ -38,7 +38,7 @@ export default function Lesson() {
     const s = steps[phase.step];
     const last = phase.step === steps.length - 1;
     return (
-      <div className="mx-auto max-w-md space-y-4 md:max-w-2xl">
+      <div className="mx-auto max-w-md space-y-4 md:max-w-2xl lg:max-w-3xl">
         <PageHeader title={lesson.title} emoji={lesson.emoji} back="/learn" />
         <div className="flex gap-1">
           {steps.map((_, i) => (
@@ -73,7 +73,7 @@ export default function Lesson() {
   if (phase.kind === "done") {
     const stars = starsFor(right / Math.max(1, questions.length));
     return (
-      <div className="mx-auto max-w-md space-y-4">
+      <div className="mx-auto max-w-md space-y-4 md:max-w-xl lg:max-w-2xl">
         {stars >= 2 && <Confetti />}
         <div className="card-kid animate-pop text-center">
           <div className="text-6xl">{lesson.emoji}</div>
@@ -146,7 +146,7 @@ export default function Lesson() {
 
   return (
     <WithScratchPad resetKey={phase.index} caption={q.prompt}>
-      <div className="mx-auto max-w-md space-y-4">
+      <div className="mx-auto max-w-md space-y-4 md:max-w-xl lg:max-w-2xl">
         <PageHeader title={lesson.title} emoji={lesson.emoji} back="/learn" />
         <div className="flex gap-1">
           {questions.map((_, i) => (

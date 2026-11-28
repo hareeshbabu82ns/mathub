@@ -34,7 +34,7 @@ function Library() {
       {isLoading ? (
         <div className="card-kid animate-pulse">Loading…</div>
       ) : (
-        <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+        <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 xl:grid-cols-12">
           {(data ?? []).map((l) => (
             <Link key={l.key} to={`/grownups/letters/edit?key=${encodeURIComponent(l.key)}`} className="btn-ghost relative flex aspect-square flex-col items-center justify-center">
               <span className="text-4xl leading-none" style={{ fontFamily: cssFontFor(script) }}>

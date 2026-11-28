@@ -26,7 +26,7 @@ export default function LetterGrid() {
       {groups.map(([group, ls]) => (
         <section key={group} className="mb-5">
           {group && <h2 className="mb-2 font-bold text-muted-foreground">{group}</h2>}
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 xl:grid-cols-12 2xl:grid-cols-14">
             {ls.map((l) => (
               <Link
                 key={l.key}

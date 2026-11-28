@@ -36,7 +36,7 @@ export default function WriteHub() {
         ) : isError ? (
           <div className="card-kid text-muted-foreground">Daily pages need a connection. Letter tracing still works!</div>
         ) : (
-          <div className="grid gap-2 md:grid-cols-2">
+          <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
             {(pages ?? []).map((p) => (
               <Link key={p.id} to={`/write/page/${encodeURIComponent(p.id)}`} className="flex items-center gap-3 rounded-2xl border-2 bg-card px-3 py-3 active:scale-[0.99]">
                 <span className="text-3xl">{p.done ? "✅" : p.auto ? "🌟" : "💌"}</span>
@@ -55,7 +55,7 @@ export default function WriteHub() {
 
       <section>
         <h2 className="mb-2 text-xl font-bold">🖍️ Trace letters</h2>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 2xl:grid-cols-6">
           {SCRIPTS.map((s) => (
             <Link
               key={s.id}

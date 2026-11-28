@@ -21,7 +21,7 @@ export default function Learn() {
         </button>
       </div>
       <p className="text-muted-foreground">Short lessons with pictures, then a little practice.</p>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
         {list.map((l, i) => {
           const b = best[`learn-${l.id}`];
           return (

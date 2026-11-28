@@ -68,7 +68,7 @@ export function GameShell({ game }: { game: GameDefinition }) {
   };
 
   return (
-    <div className="mx-auto max-w-lg md:max-w-2xl">
+    <div className="mx-auto max-w-lg md:max-w-2xl lg:max-w-3xl">
       <div className="mb-3 flex items-center gap-2">
         <Link to="/play" className="btn-ghost h-10 w-10 flex items-center justify-center" aria-label="Quit game">
           <X className="h-5 w-5" />

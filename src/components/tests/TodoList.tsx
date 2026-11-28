@@ -10,7 +10,7 @@ export function TodoList({ heading = "📬 To do" }: { heading?: string }) {
   return (
     <section>
       <h2 className="mb-2 text-lg font-bold">{heading}</h2>
-      <div className="grid gap-2 md:grid-cols-2">
+      <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
         {data.map(({ assignment: a, date, overdue, questionCount }) => (
           <Link
             key={a.id}

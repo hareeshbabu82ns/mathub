@@ -53,7 +53,7 @@ export default function TraceLetter() {
     );
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl lg:max-w-3xl">
       <div className="mb-3 flex items-center gap-2">
         <Link to={`/write/trace/${script}`} className="btn-ghost flex h-10 w-10 items-center justify-center" aria-label="Back to letters">
           <X className="h-5 w-5" />

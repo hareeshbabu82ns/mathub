@@ -205,7 +205,7 @@ export default function SudokuTest() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-4xl xl:max-w-6xl">
       {/* Header - only show on settings screen */}
       {screen === "settings" && (
         <>

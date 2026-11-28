@@ -26,7 +26,7 @@ export default function Tests() {
             {showAll ? "Just my level" : "Show all"}
           </button>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
           {presets.map((p, i) => (
             <Link
               key={p.id}
@@ -52,7 +52,7 @@ export default function Tests() {
             No special tests yet. Ask a grown-up to make one in the 🔒 area!
           </div>
         )}
-        <div className="grid gap-2 md:grid-cols-2">
+        <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
           {custom?.map((t) => (
             <Link key={t.id} to={`/tests/custom/${t.id}`} className="card-kid flex items-center gap-3 py-3 transition active:translate-y-1">
               <span className="text-4xl">{t.emoji}</span>

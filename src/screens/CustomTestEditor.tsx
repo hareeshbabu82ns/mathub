@@ -182,7 +182,7 @@ function Editor() {
   const input = "w-full rounded-xl border-2 bg-card px-3 py-2 outline-hidden focus:border-primary";
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4 pb-24">
+    <div className="space-y-4 pb-24">
       <PageHeader title={isNew ? "New manual test" : "Edit test"} emoji="✍️" back="/grownups?tab=tests" />
 
       <div className="card-kid space-y-3">

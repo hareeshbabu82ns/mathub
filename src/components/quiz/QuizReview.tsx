@@ -5,7 +5,7 @@ import { AnswerView } from "../kid/AnswerView";
 
 export function QuizReview({ questions, answers }: { questions: Question[]; answers: string[] }) {
   return (
-    <div className="grid gap-2 sm:grid-cols-2">
+    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {questions.map((q, i) => {
         const a = answers[i] ?? "";
         const ok = checkAnswer(q, a);

@@ -136,7 +136,7 @@ function AssignmentsList() {
           {showArchived ? "Nothing archived." : "Nothing assigned yet. Assign a test to put it on a kid's To do list."}
         </div>
       )}
-      <div className="grid gap-2 lg:grid-cols-2">
+      <div className="grid gap-2 lg:grid-cols-2 2xl:grid-cols-3">
         {list.map((a) => (
           <AssignmentCard key={a.id} a={a} />
         ))}

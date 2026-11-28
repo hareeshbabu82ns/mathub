@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-dvh flex flex-col">
       {!focus && (
         <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-sm border-b-2">
-          <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2 md:max-w-5xl md:px-6 xl:max-w-6xl">
+          <div className="flex w-full items-center gap-2 px-4 py-2 md:px-6 lg:px-8">
             <Link to="/profiles" className="flex items-center gap-2 rounded-full bg-card border-2 pl-1 pr-3 py-1 active:scale-95 transition">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft text-2xl">
                 {profile?.avatar ?? "👋"}
@@ -57,7 +57,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
       )}
 
-      <main className={`mx-auto w-full flex-1 px-4 md:px-6 ${focus ? "max-w-6xl py-3" : "max-w-3xl pt-4 pb-28 md:max-w-5xl xl:max-w-6xl"}`}>
+      <main className={`w-full flex-1 px-4 md:px-6 lg:px-8 ${focus ? "py-3" : "pt-4 pb-28"}`}>
         {children}
       </main>
 

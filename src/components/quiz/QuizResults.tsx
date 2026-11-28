@@ -53,7 +53,7 @@ export function QuizResults({ type, title, questions, answers, seconds, onAgain,
   }, []);
 
   return (
-    <div className="mx-auto max-w-md space-y-4 md:max-w-2xl">
+    <div className="mx-auto max-w-md space-y-4 md:max-w-2xl lg:max-w-3xl">
       {stars >= 2 && <Confetti />}
       <div className="card-kid animate-pop text-center">
         <div className="text-6xl">{stars === 3 ? "🏆" : stars === 2 ? "🎉" : stars === 1 ? "👍" : "💪"}</div>

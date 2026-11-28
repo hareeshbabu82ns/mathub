@@ -157,7 +157,7 @@ export function WritingTab() {
           {!submissions?.length ? (
             <div className="card-kid text-center text-muted-foreground">No finished pages yet.</div>
           ) : (
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
               {submissions.filter((s) => s.imageId).map((s) => (
                 <button key={s.id} onClick={() => setZoom(s.imageId)} className="overflow-hidden rounded-2xl border-2 bg-white text-left">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

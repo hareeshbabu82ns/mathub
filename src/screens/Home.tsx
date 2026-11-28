@@ -114,7 +114,7 @@ export default function Home() {
           <h2 className="text-lg font-bold">🎮 Play</h2>
           <Link to="/play" className="font-semibold text-primary">See all →</Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-6">
           {CATEGORY_ORDER.map((c) => (
             <Link key={c} to={`/play?c=${c}`} className="card-kid flex flex-col items-center gap-1 py-4 text-center active:translate-y-1 transition">
               <span className="text-4xl">{CATEGORIES[c].emoji}</span>

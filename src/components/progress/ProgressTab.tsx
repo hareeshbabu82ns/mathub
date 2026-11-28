@@ -118,7 +118,7 @@ export function ProgressTab() {
 
       {data && (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
             <Tile label="Accuracy" value={data.totals.accuracy ?? "—"} unit={data.totals.accuracy != null ? "%" : undefined}>
               <Delta now={data.totals.accuracy} prev={data.previous.accuracy} unit=" pts" />
             </Tile>
@@ -219,7 +219,7 @@ export function ProgressTab() {
               {data.writing.top.length > 0 && (
                 <div>
                   <div className="mb-1 text-sm font-semibold">Most practised</div>
-                  <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+                  <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
                     {data.writing.top.map((l) => (
                       <div key={l.script + l.char} className="rounded-xl border-2 py-1 text-center">
                         <div className="text-2xl leading-tight" style={{ fontFamily: cssFontFor(l.script) }}>{l.char}</div>

@@ -52,7 +52,7 @@ export default function Me() {
         {played.length === 0 ? (
           <div className="card-kid text-center text-muted-foreground">Play a game to see your best scores here!</div>
         ) : (
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
             {played.map((g) => (
               <Link key={g.id} to={`/play/${g.id}`} className="flex items-center gap-2 rounded-2xl border-2 bg-card p-2">
                 <span className="text-3xl">{g.emoji}</span>

@@ -53,7 +53,7 @@ export default function GeneratedTest() {
 
   const sel = "w-full rounded-xl border-2 bg-card px-3 py-2 font-semibold";
   return (
-    <div className="mx-auto max-w-4xl space-y-4 pb-28">
+    <div className="space-y-4 pb-28">
       <PageHeader title="Custom generator" emoji="⚙️" back="/grownups?tab=tests" />
       <div className="card-kid">
         <GeneratorForm value={config} onChange={setConfig} />

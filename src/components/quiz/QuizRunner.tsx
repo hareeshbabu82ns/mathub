@@ -107,7 +107,7 @@ export function QuizRunner({
 
   return (
     <WithScratchPad resetKey={index} caption={questionText(q) || undefined}>
-      <div className="mx-auto max-w-md">
+      <div className="mx-auto max-w-md md:max-w-xl lg:max-w-2xl">
         <div className="mb-3 flex items-center gap-2">
           <button
             onClick={() => {
