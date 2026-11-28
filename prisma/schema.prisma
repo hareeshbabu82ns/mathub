@@ -1,0 +1,211 @@
+// MathHub — MongoDB schema (Prisma 6; Prisma 7 has no MongoDB support yet).
+// MongoDB must run as a replica set (see docker-compose*.yml).
+//
+// Ids are uuid strings (not ObjectIds) so records keep the same ids as the
+// legacy SQLite app and remain easy to pass around in URLs.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Test {
+  id        String   @id @default(uuid()) @map("_id")
+  /// "ARITHMETIC" | "ABACUS" | "SUDOKU" | "CUSTOM"
+  type      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  questions Json
+  answers   Json
+  summary   Json?
+  profileId String?
+  profile   Profile? @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  /// Set when the test was taken from an assignment
+  assignmentId   String?
+  /// Local YYYY-MM-DD the assignment was for
+  assignmentDate String?
+
+  @@index([profileId, createdAt])
+  @@index([type])
+  @@index([assignmentId])
+}
+
+model Profile {
+  id        String     @id @default(uuid()) @map("_id")
+  name      String
+  /// emoji
+  avatar    String
+  /// theme color key (see src/lib/kid.ts)
+  color     String
+  /// 0 = Kindergarten, 1..8 = grade
+  grade     Int
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  /// Per-kid writing settings: { lane: "wide"|"normal"|"narrow", script, ruling }
+  tracing   Json?
+  /// Per-kid quiz settings: { quiz: { count, zero } }
+  settings  Json?
+  tests     Test[]
+  gamePlays GamePlay[]
+  writing   WritingAttempt[]
+}
+
+/// One finished mini-game round — feeds the grown-ups progress dashboard.
+model GamePlay {
+  id        String   @id @default(uuid()) @map("_id")
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  gameId    String
+  /// level (grade) the round was played at
+  grade     Int
+  score     Int
+  stars     Int
+  /// seconds spent in the round, when known
+  duration  Int?
+  createdAt DateTime @default(now())
+
+  @@index([profileId, createdAt])
+}
+
+model CustomTest {
+  id          String   @id @default(uuid()) @map("_id")
+  title       String
+  emoji       String   @default("📝")
+  description String?
+  /// optional target grade
+  grade       Int?
+  /// CustomQuestion[] — { prompt, answer, choices?, imageId? }
+  questions   Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// A test given to specific kids: a manual test, or questions generated
+/// fresh from settings each time it's taken. Optionally repeats on weekdays.
+model Assignment {
+  id           String   @id @default(uuid()) @map("_id")
+  title        String
+  emoji        String   @default("📝")
+  note         String?
+  /// "custom" (uses customTestId) | "generated" (uses generator)
+  source       String
+  customTestId String?
+  /// GenConfig (see src/lib/generator.ts)
+  generator    Json?
+  profileIds   String[]
+  /// YYYY-MM-DD it first shows up
+  startDate    String
+  /// YYYY-MM-DD: due by (one-off) or last day (repeating)
+  dueDate      String?
+  /// Weekdays it repeats on (0 = Sunday); empty = one-off
+  repeatDays   Int[]
+  /// Whole-test time limit in minutes (0 = none)
+  timeLimit    Int      @default(0)
+  archived     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+/// Images pasted into custom questions. Stored in Mongo (small, resized client-side).
+model Image {
+  id        String   @id @default(uuid()) @map("_id")
+  mime      String
+  data      Bytes
+  width     Int?
+  height    Int?
+  size      Int
+  createdAt DateTime @default(now())
+}
+
+model TestSetting {
+  id       String @id @default(uuid()) @map("_id")
+  /// "ARITHMETIC" | "ABACUS" | "SUDOKU"
+  type     String @unique
+  settings Json
+}
+
+model PushSubscription {
+  id       String  @id @default(uuid()) @map("_id")
+  endpoint String  @unique
+  topic    String? @default("default")
+  data     Json
+}
+
+/// Key/value app settings (e.g. "grownupPin" → bcrypt hash).
+model AppSetting {
+  key       String   @id @map("_id")
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+/// Parent edits to built-in tracing letters, and brand-new custom letters.
+/// Built-in letters live in code (src/lib/tracing/letters.ts); rows here override them by key.
+model TracingLetter {
+  id           String   @id @default(uuid()) @map("_id")
+  /// `${script}:${char}`
+  key          String   @unique
+  script       String
+  char         String
+  name         String
+  /// Stroke[] in 4-line letter coordinates, or null to derive from the font glyph
+  strokes      Json?
+  width        Int
+  useGlyph     Boolean  @default(false)
+  /// { dx, dy, scale } adjustment of the font glyph
+  glyph        Json?
+  /// optional per-stroke instructions
+  instructions Json?
+  order        Int      @default(1000)
+  group        String?
+  custom       Boolean  @default(false)
+  updatedAt    DateTime @updatedAt
+
+  @@index([script])
+}
+
+/// A handwriting worksheet for a day (parent-made). Auto pages are generated on the fly.
+model WritingPage {
+  id        String   @id @default(uuid()) @map("_id")
+  /// YYYY-MM-DD
+  date      String
+  /// null = for every kid
+  profileId String?
+  title     String
+  script    String
+  /// "2" | "4" lines
+  ruling    String
+  /// { text, mode: "trace" | "copy", repeat }[]
+  rows      Json
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date])
+}
+
+/// A traced letter or a finished handwriting page.
+model WritingAttempt {
+  id        String   @id @default(uuid()) @map("_id")
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  /// "trace" | "page"
+  kind      String
+  script    String
+  char      String?
+  pageId    String?
+  /// local YYYY-MM-DD the page was for
+  date      String?
+  /// 0..100 share of ink inside the lane
+  accuracy  Int?
+  stars     Int      @default(0)
+  duration  Int?
+  /// saved handwriting image (pages)
+  imageId   String?
+  createdAt DateTime @default(now())
+
+  @@index([profileId, createdAt])
+}

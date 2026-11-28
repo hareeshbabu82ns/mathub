@@ -1,86 +1,45 @@
-##################
-# Server BUILDER #
-##################
+# syntax=docker/dockerfile:1.7
+# MathHub — Next.js (standalone) + Prisma (MongoDB)
 
-FROM node:22 AS builder
+FROM node:24-alpine AS base
+RUN apk add --no-cache libc6-compat openssl
+WORKDIR /app
 
-WORKDIR /usr/src/app
+# ---- deps ----
+FROM base AS deps
+COPY package.json package-lock.json ./
+COPY prisma ./prisma
+RUN --mount=type=cache,target=/root/.npm npm ci
 
-# Copy package files
-COPY server/package*.json ./
+# ---- build ----
+FROM base AS build
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npx prisma generate && npm run build
 
-# Install dependencies
-RUN npm ci
+# ---- runtime ----
+FROM base AS runner
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
+RUN addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs \
+ # Prisma CLI (same version as package.json) for `prisma db push` on start.
+ && npm i -g prisma@6.19.3 && npm cache clean --force
 
-# Copy server source
-COPY server/ .
+COPY --from=build /app/public ./public
+COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Prisma schema + generated client (engines for this platform).
+COPY --from=build /app/prisma ./prisma
+COPY --from=build /app/node_modules/@prisma ./node_modules/@prisma
+COPY --from=build /app/node_modules/.prisma ./node_modules/.prisma
+COPY docker-entrypoint.sh ./
 
-# Generate Prisma client and build
-RUN npm run prisma:generate
-RUN npm run build
-
-##############
-# UI BUILDER #
-##############
-
-FROM node:22 AS ui-builder
-WORKDIR /usr/src/app
-
-# Copy package files
-COPY client/package*.json ./
-
-# Install dependencies
-RUN npm ci
-
-# Copy client source
-COPY client/ .
-
-# Build client
-RUN npm run build
-
-#########
-# FINAL #
-#########
-
-FROM node:22-alpine
-
-ENV APP_HOME=/home/app
-ENV APP_SERVER=/home/app/server
-ENV APP_WEB=/home/app/client/dist
-ENV DATA_DIR=/data
-
-# Install OpenSSL for Prisma
-RUN apk add --no-cache openssl
-
-# Create data directory for SQLite database
-RUN mkdir -p $DATA_DIR
-
-EXPOSE 4000
-
-# Create the app user (Alpine)
-RUN addgroup -S app \
-  && adduser -S app -G app
-
-WORKDIR $APP_HOME
-
-# Copy built server from builder stage
-COPY --chown=app:app --from=builder /usr/src/app/dist $APP_SERVER/dist
-COPY --chown=app:app --from=builder /usr/src/app/node_modules $APP_SERVER/node_modules
-COPY --chown=app:app --from=builder /usr/src/app/package*.json $APP_SERVER/
-COPY --chown=app:app --from=builder /usr/src/app/prisma $APP_SERVER/prisma
-
-# Copy built client from ui-builder stage
-COPY --chown=app:app --from=ui-builder /usr/src/app/dist $APP_WEB
-
-# Change to the app user
-USER app
-
-# Set working directory to server
-WORKDIR $APP_SERVER
-
-# Set environment variable for production
-ENV NODE_ENV=production
-ENV DATABASE_URL="file:${DATA_DIR}/mathub.db"
-
-# Run database migrations and start server
-CMD ["sh", "-c", "npm run prisma:migrate && npm start"]
+USER nextjs
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1
+ENTRYPOINT ["sh", "./docker-entrypoint.sh"]
+CMD ["node", "server.js"]

@@ -1,27 +1,35 @@
-version: '3.8'
-
+# Production-style stack: MathHub + MongoDB (single-node replica set, required by Prisma).
+#   AUTH_SECRET=$(openssl rand -hex 32) docker compose up -d --build
 services:
-  mathub:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "4000:4000"
-    volumes:
-      # Mount data directory for SQLite persistence
-      - mathub-data:/data
-    environment:
-      - NODE_ENV=production
-      - PORT=4000
-      - DATABASE_URL=file:/data/mathub.db
+  mongo:
+    image: mongo:8
     restart: unless-stopped
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo-data:/data/db
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:4000/health"]
-      interval: 30s
+      # Initiates the replica set on first boot, then reports healthy once PRIMARY.
+      test: >
+        mongosh --quiet --eval "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}).ok }"
+      interval: 5s
       timeout: 10s
-      retries: 3
-      start_period: 40s
+      retries: 30
+      start_period: 10s
+
+  app:
+    image: ghcr.io/hareeshbabu82ns/mathub:latest
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: mongodb://mongo:27017/mathub?replicaSet=rs0
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET (e.g. openssl rand -hex 32)}
+      # Set to 1 when serving over plain HTTP on a LAN (cookies need HTTPS otherwise).
+      INSECURE_COOKIES: ${INSECURE_COOKIES:-0}
+    ports:
+      - "${PORT:-3000}:3000"
 
 volumes:
-  mathub-data:
-    driver: local
+  mongo-data:

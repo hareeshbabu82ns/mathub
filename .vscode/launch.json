@@ -1,33 +1,31 @@
 {
-  // Use IntelliSense to learn about possible attributes.
-  // Hover to view descriptions of existing attributes.
-  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
   "version": "0.2.0",
   "configurations": [
     {
-      "type": "node",
-      // "runtimeExecutable": "nodemon",
-      "args": ["nodemon"],
+      "name": "Next.js: debug server-side",
+      "type": "node-terminal",
       "request": "launch",
-      "name": "Launch Server",
-      "restart": true,
-      "internalConsoleOptions": "openOnSessionStart",
-      "skipFiles": ["<node_internals>/**"],
-      "cwd": "${workspaceFolder}/server",
-      "program": "${workspaceFolder}/server/index.ts",
-      "preLaunchTask": "npm: build - server",
-      "outFiles": [
-        "${workspaceFolder}/server/dist/**/*.js"
-      ]      
+      "command": "npm run dev"
     },
     {
-      "name": "Launch UI",
+      "name": "Next.js: debug client-side",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:3000", // create-react-app's default port 3000
-      "cwd": "${workspaceFolder}/client",
-      "webRoot": "${workspaceFolder}/client",
-      "preLaunchTask": "npm: start" // Add prelaunch Task npm: start (defined in tasks.json)
+      "url": "http://localhost:3000"
+    },
+    {
+      "name": "Next.js: debug full stack",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/next/dist/bin/next",
+      "args": ["dev"],
+      "serverReadyAction": {
+        "action": "debugWithChrome",
+        "killOnServerStop": true,
+        "pattern": "- Local:.+(https?://.+)",
+        "uriFormat": "%s",
+        "webRoot": "${workspaceFolder}"
+      }
     }
   ]
 }

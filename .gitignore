@@ -4,6 +4,7 @@ vault.pass
 client-legacy/
 node_modules
 legacy/
+legacy2/
 
 # Dependencies
 node_modules/

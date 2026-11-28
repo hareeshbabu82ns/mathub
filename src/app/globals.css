@@ -1,0 +1,250 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-kid:
+    var(--font-fredoka), Fredoka, ui-rounded, SF Pro Rounded, Nunito, system-ui, sans-serif;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-soft: hsl(var(--primary-soft));
+  --color-primary-deep: hsl(var(--primary-deep));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-pop: pop 0.35s ease-out both;
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-wiggle: wiggle 1.2s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-confetti-fall: confetti-fall linear forwards;
+  --animate-slide-up: slide-up 0.35s ease-out both;
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20%,
+    60% {
+      transform: translateX(-8px);
+    }
+    40%,
+    80% {
+      transform: translateX(8px);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(4deg);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(-10vh) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(720deg);
+      opacity: 0.6;
+    }
+  }
+  @keyframes slide-up {
+    0% {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@utility btn-3d {
+  /* Chunky "3D" pressable surface used by buttons and tiles */
+  @apply relative select-none rounded-2xl border-b-[5px] font-semibold transition-all duration-75
+      active:translate-y-[3px] active:border-b-2 disabled:pointer-events-none disabled:opacity-50
+      focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40;
+}
+
+@utility btn-primary {
+  @apply btn-3d bg-primary text-primary-foreground border-primary-deep;
+}
+
+@utility btn-sunny {
+  @apply btn-3d bg-secondary text-secondary-foreground border-yellow-600;
+}
+
+@utility btn-ghost {
+  @apply btn-3d bg-card text-foreground border-border;
+}
+
+@utility card-kid {
+  @apply rounded-3xl border-2 border-b-[5px] bg-card p-4 text-card-foreground;
+}
+
+@utility safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+@layer base {
+  :root {
+    /* --kid-h/--kid-s are set per profile (see lib/kid.ts applyKidColor) */
+    --kid-h: 262;
+    --kid-s: 83%;
+
+    --background: var(--kid-h) 60% 97%;
+    --foreground: 240 30% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 30% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 30% 18%;
+    --primary: var(--kid-h) var(--kid-s) 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: var(--kid-h) 90% 93%;
+    --primary-deep: var(--kid-h) var(--kid-s) 42%;
+    --secondary: 45 100% 60%;
+    --secondary-foreground: 30 60% 18%;
+    --muted: var(--kid-h) 30% 94%;
+    --muted-foreground: 240 12% 45%;
+    --accent: var(--kid-h) 70% 94%;
+    --accent-foreground: var(--kid-h) 60% 30%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--kid-h) 30% 88%;
+    --input: var(--kid-h) 30% 86%;
+    --ring: var(--kid-h) var(--kid-s) 58%;
+    --radius: 1.25rem;
+  }
+
+  .dark {
+    --background: var(--kid-h) 35% 9%;
+    --foreground: 0 0% 97%;
+    --card: var(--kid-h) 30% 14%;
+    --card-foreground: 0 0% 97%;
+    --popover: var(--kid-h) 30% 14%;
+    --popover-foreground: 0 0% 97%;
+    --primary: var(--kid-h) var(--kid-s) 66%;
+    --primary-foreground: var(--kid-h) 60% 10%;
+    --primary-soft: var(--kid-h) 40% 22%;
+    --primary-deep: var(--kid-h) var(--kid-s) 48%;
+    --secondary: 45 95% 58%;
+    --secondary-foreground: 30 60% 12%;
+    --muted: var(--kid-h) 25% 18%;
+    --muted-foreground: var(--kid-h) 15% 70%;
+    --accent: var(--kid-h) 30% 20%;
+    --accent-foreground: 0 0% 97%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--kid-h) 25% 22%;
+    --input: var(--kid-h) 25% 24%;
+    --ring: var(--kid-h) var(--kid-s) 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-kid;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+  }
+
+  button {
+    touch-action: manipulation;
+    user-select: none;
+  }
+}
+
+/* ---- Charts (grown-ups progress dashboard) ----
+   Roles from the validated reference palette; dark steps are selected, not flipped. */
+.viz-root {
+  --viz-surface: hsl(var(--card));
+  --viz-text: hsl(var(--foreground));
+  --viz-muted: hsl(var(--muted-foreground));
+  --viz-grid: hsl(var(--border));
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+}
+.dark .viz-root {
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+}
+
+/* ---- Printable writing sheets ---- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-sheet svg {
+    break-inside: avoid;
+  }
+}
