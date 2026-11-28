@@ -1,6 +1,6 @@
 {
   "name": "mathub",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "MathHub - Educational math practice app for kids (Next.js + MongoDB)",
   "scripts": {
