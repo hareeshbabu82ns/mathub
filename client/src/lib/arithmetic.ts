@@ -282,10 +282,25 @@ export const generateArithmeticQuestions = ({
  * Check if an answer is correct
  */
 export const checkAnswer = (question: Question, answer: string): boolean => {
-  const numericAnswer = parseFloat(answer);
-  if (isNaN(numericAnswer)) return false;
-  return Math.abs(numericAnswer - question.result) < 0.001; // Allow for floating point errors
+  const given = answer.trim();
+  if (given === "") return false;
+  if (typeof question.result === "number") {
+    const numericAnswer = parseFloat(given);
+    if (isNaN(numericAnswer)) return false;
+    return Math.abs(numericAnswer - question.result) < 0.001; // Allow for floating point errors
+  }
+  const expected = question.result.trim().toLowerCase();
+  const actual = given.toLowerCase();
+  if (expected === actual) return true;
+  const ne = parseFloat(expected);
+  const na = parseFloat(actual);
+  return !isNaN(ne) && !isNaN(na) && String(ne) === expected && Math.abs(ne - na) < 0.001;
 };
+
+/** Human-readable question text (works for generated and manual questions). */
+export const questionText = (q: Question): string =>
+  q.prompt ??
+  `${q.operand1} ${q.operation === "-" ? "−" : q.operation} ${q.operand2}`;
 
 /**
  * Format time in seconds to MM:SS format

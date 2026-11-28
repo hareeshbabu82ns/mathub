@@ -17,11 +17,13 @@ export const testKeys = {
 };
 
 // Fetch all tests
-export const useTests = (type?: TestType) => {
+export const useTests = (type?: TestType, profileId?: string) => {
   return useQuery({
-    queryKey: testKeys.list(type),
+    queryKey: [...testKeys.list(type), profileId ?? "all"],
     queryFn: async () => {
-      const params = type ? { type } : {};
+      const params: Record<string, string> = {};
+      if (type) params.type = type;
+      if (profileId) params.profileId = profileId;
       const { data } = await apiClient.get<Test[]>("/tests", { params });
       return data;
     },

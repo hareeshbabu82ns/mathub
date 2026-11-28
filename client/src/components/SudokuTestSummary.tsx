@@ -155,11 +155,11 @@ export function SudokuTestSummary({
         </button>
 
         <Link
-          to="/"
+          to="/play?c=logic"
           className="w-full py-3 px-6 bg-secondary text-secondary-foreground rounded-lg font-semibold hover:bg-secondary/80 transition-colors shadow-md flex items-center justify-center gap-2"
         >
           <Home className="h-5 w-5" />
-          Back to Dashboard
+          Back to games
         </Link>
       </div>
 

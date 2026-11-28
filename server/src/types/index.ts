@@ -2,7 +2,10 @@ export interface Question {
   operand1: number;
   operand2: number;
   operation: string;
-  result: number;
+  result: number | string;
+  /** Free-form prompt for manual (custom) questions */
+  prompt?: string;
+  choices?: string[];
 }
 
 export interface Answer {
@@ -20,8 +23,9 @@ export interface TestSummary {
 
 export interface Test {
   id: string;
-  type: "ARITHMETIC" | "ABACUS" | "SUDOKU";
+  type: "ARITHMETIC" | "ABACUS" | "SUDOKU" | "CUSTOM";
   createdAt: Date;
+  profileId?: string | null;
   updatedAt: Date;
   questions: Question[];
   answers: Answer[];

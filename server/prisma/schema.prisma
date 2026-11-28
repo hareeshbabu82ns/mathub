@@ -18,6 +18,32 @@ model Test {
   questions String // JSON string
   answers   String // JSON string
   summary   String? // JSON string
+  profileId String?
+  profile   Profile? @relation(fields: [profileId], references: [id], onDelete: SetNull)
+
+  @@index([profileId])
+}
+
+model Profile {
+  id        String   @id @default(uuid())
+  name      String
+  avatar    String // emoji
+  color     String // theme color key
+  grade     Int // 0 = Kindergarten, 1..8 = grade
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tests     Test[]
+}
+
+model CustomTest {
+  id          String   @id @default(uuid())
+  title       String
+  emoji       String   @default("📝")
+  description String?
+  grade       Int? // optional target grade
+  questions   String // JSON string of CustomQuestion[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model TestSetting {

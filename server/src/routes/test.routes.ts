@@ -7,8 +7,10 @@ const router = express.Router();
 // GET all tests
 router.get("/", async (req, res) => {
   try {
-    const { type } = req.query;
-    const where = type ? { type: type as "ARITHMETIC" | "ABACUS" } : {};
+    const { type, profileId } = req.query;
+    const where: { type?: string; profileId?: string } = {};
+    if (typeof type === "string" && type) where.type = type;
+    if (typeof profileId === "string" && profileId) where.profileId = profileId;
 
     const tests = await prisma.test.findMany({
       where,
@@ -17,7 +19,8 @@ router.get("/", async (req, res) => {
 
     const parsedTests: Test[] = tests.map((test) => ({
       id: test.id,
-      type: test.type as "ARITHMETIC" | "ABACUS",
+      type: test.type as Test["type"],
+      profileId: test.profileId,
       createdAt: test.createdAt,
       updatedAt: test.updatedAt,
       questions: JSON.parse(test.questions) as Question[],
@@ -48,7 +51,8 @@ router.get("/:id", async (req, res) => {
 
     const parsedTest: Test = {
       id: test.id,
-      type: test.type as "ARITHMETIC" | "ABACUS",
+      type: test.type as Test["type"],
+      profileId: test.profileId,
       createdAt: test.createdAt,
       updatedAt: test.updatedAt,
       questions: JSON.parse(test.questions) as Question[],
@@ -68,7 +72,7 @@ router.get("/:id", async (req, res) => {
 // POST create new test
 router.post("/", async (req, res) => {
   try {
-    const { type, questions, answers, summary } = req.body;
+    const { type, questions, answers, summary, profileId } = req.body;
     console.log("📝 Saving test result:", {
       type,
       questionCount: questions?.length,
@@ -82,6 +86,7 @@ router.post("/", async (req, res) => {
         questions: JSON.stringify(questions),
         answers: JSON.stringify(answers || []),
         summary: summary ? JSON.stringify(summary) : null,
+        profileId: typeof profileId === "string" && profileId ? profileId : null,
       },
     });
 
@@ -89,7 +94,8 @@ router.post("/", async (req, res) => {
 
     const parsedTest: Test = {
       id: test.id,
-      type: test.type as "ARITHMETIC" | "ABACUS",
+      type: test.type as Test["type"],
+      profileId: test.profileId,
       createdAt: test.createdAt,
       updatedAt: test.updatedAt,
       questions: JSON.parse(test.questions) as Question[],
@@ -126,7 +132,8 @@ router.put("/:id", async (req, res) => {
 
     const parsedTest: Test = {
       id: test.id,
-      type: test.type as "ARITHMETIC" | "ABACUS",
+      type: test.type as Test["type"],
+      profileId: test.profileId,
       createdAt: test.createdAt,
       updatedAt: test.updatedAt,
       questions: JSON.parse(test.questions) as Question[],

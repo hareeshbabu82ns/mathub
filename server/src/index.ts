@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 import testRoutes from "./routes/test.routes.js";
 import testSettingRoutes from "./routes/test-setting.routes.js";
 import pushNotificationRoutes from "./routes/push-notification.routes.js";
+import profileRoutes from "./routes/profile.routes.js";
+import customTestRoutes from "./routes/custom-test.routes.js";
 
 dotenv.config();
 
@@ -23,6 +25,8 @@ app.use(express.json());
 app.use("/api/tests", testRoutes);
 app.use("/api/test-settings", testSettingRoutes);
 app.use("/api/push-notifications", pushNotificationRoutes);
+app.use("/api/profiles", profileRoutes);
+app.use("/api/custom-tests", customTestRoutes);
 
 // Health check
 app.get("/health", (req, res) => {

@@ -205,16 +205,16 @@ export default function SudokuTest() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-6 max-w-4xl">
+    <div className="mx-auto max-w-4xl">
       {/* Header - only show on settings screen */}
       {screen === "settings" && (
         <>
           <div className="mb-4 md:mb-6">
             <Link
-              to="/"
-              className="text-primary hover:underline text-sm md:text-base"
+              to="/play?c=logic"
+              className="btn-ghost inline-block px-4 py-2 text-sm md:text-base"
             >
-              ← Back to Dashboard
+              ← Back to games
             </Link>
           </div>
 
